@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.tmp
+.env
+*.db
+*.sqlite
+# 內部驗收紀錄，不公開
+TEST_RESULT.md

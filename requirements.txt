@@ -1,0 +1,5 @@
+# 真實模型（Colab 內由筆記本安裝；本機要跑 RUN_REAL=1 測試時才需要）
+-r requirements-dev.txt
+easyocr
+faster-whisper
+av<17  # av 19 與 faster-whisper 1.2.1 不相容（metadata_errors）

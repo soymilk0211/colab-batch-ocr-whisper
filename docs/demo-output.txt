@@ -1,0 +1,57 @@
+### 第一次：OCR 跑到第 3 個檔案時模擬斷線
+[1/4] 處理 invoice_001.png
+[2/4] 處理 invoice_002.png
+[3/4] 處理 menu.png
+!! 連線中斷（模擬）
+
+### 第二次：重跑，已完成的檔案自動略過；壞檔只記錄不中斷
+[1/4] 略過（已完成）invoice_001.png
+[2/4] 略過（已完成）invoice_002.png
+[3/4] 處理 menu.png
+[4/4] 處理 zz_broken.png
+   失敗：UnidentifiedImageError: cannot identify image file 'input/zz_broken.png'
+========================================
+總檔數 4｜本次處理 1｜略過 2｜失敗 1
+耗時 0.0 秒
+失敗明細請看輸出資料夾的 errors.csv
+提醒：全部完成後請到 Colab 選單「執行階段 → 中斷連線並刪除執行階段」，以免繼續消耗運算單元。
+
+### Whisper（mock 模型）
+[1/1] 處理 meeting.wav
+========================================
+總檔數 1｜本次處理 1｜略過 0｜失敗 0
+耗時 0.0 秒
+提醒：全部完成後請到 Colab 選單「執行階段 → 中斷連線並刪除執行階段」，以免繼續消耗運算單元。
+
+### 輸出檔案
+  ocr/errors.csv
+  ocr/invoice_001.txt
+  ocr/invoice_002.txt
+  ocr/menu.txt
+  ocr/ocr_summary.csv
+  ocr/ocr_summary.xlsx
+  ocr/progress.json
+  whisper/meeting.srt
+  whisper/meeting.txt
+  whisper/progress.json
+  whisper/whisper_summary.csv
+
+### ocr_summary.csv
+檔名,頁碼,文字,平均信心
+invoice_001.png,1,（虛構）收據 編號 A-001 金額 1200 元,0.91
+invoice_002.png,1,（虛構）收據 編號 A-002 金額 560 元,0.91
+menu.png,1,（虛構）今日特餐 牛肉麵 150,0.91
+
+### meeting.srt
+1
+00:00:00,000 --> 00:00:02,000
+（虛構）大家好，歡迎來到會議
+
+2
+00:00:02,000 --> 00:00:04,500
+（虛構）今天討論三件事
+
+
+### errors.csv（時間欄位已省略）
+   file,error
+   input/zz_broken.png,UnidentifiedImageError: cannot identify image file 'input/zz_broken.png'

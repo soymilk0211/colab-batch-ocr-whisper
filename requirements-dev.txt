@@ -1,0 +1,8 @@
+# 本機測試（不需 GPU、不需網路）
+numpy
+pymupdf
+pillow
+pandas
+openpyxl
+nbformat
+pytest
